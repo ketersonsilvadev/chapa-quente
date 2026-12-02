@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapa Quente – Lanches com muito mais sabor</title>
+<meta name="description" content="Cardápio da Chapa Quente: lanches, dogs, porções, pastéis, açaí e bebidas. Delivery em São José dos Campos e região.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ========== 1) CORES E FONTES (variáveis) ==========
+   Mudou a cor aqui, muda no site inteiro. */
+:root{
+  --fundo:#0c0a08;
+  --painel:#171310;
+  --linha:#2e261f;
+  --texto:#f4ece2;
+  --suave:#a99c8e;
+  --laranja:#ff7a1a;
+  --ouro:#ffc43d;
+  --titulo:"Bebas Neue", Impact, sans-serif;
+  --corpo:"Barlow", system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--fundo);color:var(--texto);font:400 1rem/1.5 var(--corpo);padding-bottom:90px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+
+/* ========== 2) TOPO (hero) ========== */
+.hero{padding:56px 20px 36px;text-align:center;
+  background:radial-gradient(ellipse at 50% 0%, #3a1a07 0%, var(--fundo) 65%)}
+.hero h1{font:400 clamp(4rem,17vw,8.5rem)/.85 var(--titulo);letter-spacing:.01em;
+  background:linear-gradient(180deg,var(--ouro) 10%,var(--laranja) 70%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 span{display:block;font-size:.62em;color:transparent}
+.hero p{margin-top:18px;font-size:1.25rem;color:var(--texto)}
+.info{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;margin-top:22px;
+  color:var(--suave);font-size:.95rem}
+
+/* ========== 3) MENU DE CATEGORIAS (fica grudado no topo) ========== */
+.abas{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;
+  padding:12px 16px;background:var(--fundo);border-bottom:1px solid var(--linha)}
+.abas a{flex:none;padding:8px 16px;border:1px solid var(--linha);border-radius:999px;
+  color:var(--texto);text-decoration:none;font-weight:600;white-space:nowrap}
+.abas a:hover{border-color:var(--laranja);color:var(--ouro)}
+
+/* ========== 4) CARDÁPIO ========== */
+main{max-width:1000px;margin:0 auto;padding:0 16px}
+.secao{padding-top:40px}
+.secao h2{font:400 2.4rem/1 var(--titulo);color:var(--ouro);
+  padding-bottom:8px;border-bottom:2px solid var(--laranja)}
+.secao .nota{color:var(--suave);margin-top:10px}
+.item{padding:18px 0;border-bottom:1px solid var(--linha)}
+.item h3{font-size:1.15rem;font-weight:600}
+.item p{color:var(--suave);font-size:.93rem;margin-top:2px}
+.precos{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.add{display:inline-flex;gap:10px;align-items:center;padding:8px 14px;cursor:pointer;
+  background:var(--painel);border:1px solid var(--laranja);border-radius:8px;font-weight:600}
+.add b{color:var(--ouro);font-weight:600}
+.add::after{content:"+";color:var(--laranja);font-size:1.3rem;line-height:1}
+.add:hover{background:var(--laranja);color:#1a0d02}
+.add:hover b,.add:hover::after{color:#1a0d02}
+
+/* ========== 4.1) CARTÕES COM FOTO (grade) ========== */
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin-top:18px}
+.cartao{display:flex;flex-direction:column;padding:0;border:1px solid var(--linha);
+  border-radius:12px;overflow:hidden;background:var(--painel)}
+.cartao .foto{aspect-ratio:4/3;display:grid;place-items:center;font-size:3rem;
+  background:radial-gradient(circle at 50% 40%,#5a2608,#1c0f07)}
+.cartao .foto img{width:100%;height:100%;object-fit:cover}
+.cartao h3,.cartao p,.cartao .precos{padding:0 12px}
+.cartao h3{margin-top:12px;font-size:1rem}
+.cartao p{font-size:.85rem}
+.cartao .precos{margin-top:auto;padding-top:12px;padding-bottom:12px}
+.cartao .add{padding:7px 10px;font-size:.92rem}
+
+/* ========== 5) BARRA DO CARRINHO (fixa embaixo) ========== */
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:12px 16px;
+  background:linear-gradient(0deg,var(--fundo) 60%,transparent)}
+.barra button{display:flex;justify-content:space-between;width:100%;max-width:760px;margin:0 auto;
+  padding:15px 20px;border:0;border-radius:12px;cursor:pointer;font-weight:600;font-size:1.05rem;
+  background:linear-gradient(90deg,var(--laranja),var(--ouro));color:#1a0d02}
+
+/* ========== 6) GAVETA DO PEDIDO ========== */
+.gaveta{position:fixed;inset:0;z-index:10;display:none;background:rgba(0,0,0,.7)}
+.gaveta.aberta{display:block}
+.caixa{position:absolute;right:0;bottom:0;top:0;width:min(440px,100%);overflow-y:auto;
+  background:var(--painel);padding:20px}
+.caixa h2{font:400 2rem/1 var(--titulo);color:var(--ouro)}
+.fechar{float:right;background:none;border:1px solid var(--linha);border-radius:8px;padding:4px 12px;cursor:pointer}
+.linha{display:flex;justify-content:space-between;gap:10px;align-items:center;
+  padding:12px 0;border-bottom:1px solid var(--linha)}
+.linha small{color:var(--suave);display:block}
+.qtd{display:flex;gap:8px;align-items:center}
+.qtd button{width:30px;height:30px;border-radius:50%;border:1px solid var(--laranja);
+  background:none;cursor:pointer;font-size:1.1rem}
+.total{display:flex;justify-content:space-between;font-size:1.3rem;font-weight:600;padding:16px 0}
+.caixa label{display:block;margin-top:14px;font-weight:600;font-size:.92rem}
+.caixa input,.caixa select,.caixa textarea{width:100%;margin-top:5px;padding:11px;
+  background:var(--fundo);border:1px solid var(--linha);border-radius:8px}
+.dupla{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.aviso{margin-top:14px;color:var(--suave);font-size:.93rem}
+[hidden]{display:none !important}
+.pix{margin-top:18px;padding:14px;border:1px dashed var(--ouro);border-radius:10px;font-size:.93rem}
+.pix code{display:block;margin:8px 0;padding:8px;background:var(--fundo);border-radius:6px;word-break:break-all}
+.pix button{padding:7px 14px;border-radius:8px;border:1px solid var(--ouro);background:none;cursor:pointer}
+.enviar{width:100%;margin-top:18px;padding:15px;border:0;border-radius:12px;cursor:pointer;
+  font-weight:600;font-size:1.05rem;background:#25d366;color:#04200e}
+.erro{color:#ff8a7a;margin-top:10px;min-height:1.4em}
+.vazio{color:var(--suave);padding:24px 0}
+
+footer{margin-top:50px;padding:30px 16px;text-align:center;color:var(--suave);
+  border-top:1px solid var(--linha);font-size:.93rem}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+
+<body>
+
+<!-- ========== TOPO ========== -->
+<header class="hero">
+  <h1>Chapa<span>Quente</span></h1>
+  <p>Lanches com muito mais sabor!</p>
+  <div class="info">
+    <span>Entregamos em toda São José dos Campos e região</span>
+    <span>100% delivery ou retirada no local</span>
+    <span>Residencial São Francisco</span>
+  </div>
+</header>
+
+<!-- As abas e o cardápio são criados pelo JavaScript (lá embaixo) -->
+<nav class="abas" id="abas" aria-label="Categorias do cardápio"></nav>
+<main id="cardapio"></main>
+
+<footer>
+  Aceitamos débito, crédito e Pix.<br>
+  Chapa Quente · Residencial São Francisco · São José dos Campos – SP
+</footer>
+
+<!-- ========== BARRA DO CARRINHO ========== -->
+<div class="barra">
+  <button id="abrir" type="button">
+    <span id="barraQtd">Seu pedido está vazio</span>
+    <span id="barraTotal"></span>
+  </button>
+</div>
+
+<!-- ========== GAVETA DO PEDIDO ========== -->
+<div class="gaveta" id="gaveta">
+  <div class="caixa" role="dialog" aria-modal="true" aria-labelledby="tituloPedido">
+    <button class="fechar" id="fechar" type="button">Fechar</button>
+    <h2 id="tituloPedido">Seu pedido</h2>
+
+    <div id="itensPedido"></div>
+    <div class="total"><span>Total</span><span id="totalPedido">R$ 0,00</span></div>
+
+    <label for="nome">Seu nome</label>
+    <input id="nome" autocomplete="name">
+
+    <label for="tipo">Como quer receber?</label>
+    <select id="tipo">
+      <option value="Entrega">Entrega (taxa combinada no WhatsApp)</option>
+      <option value="Retirada">Retirada no local</option>
+    </select>
+
+    <div id="blocoEndereco">
+      <div class="dupla">
+        <div>
+          <label for="rua">Rua</label>
+          <input id="rua" autocomplete="address-line1">
+        </div>
+        <div>
+          <label for="numero">Número</label>
+          <input id="numero" inputmode="numeric" placeholder="123 ou s/n">
+        </div>
+      </div>
+      <label for="bairro">Bairro</label>
+      <input id="bairro">
+      <label for="complemento">Complemento (opcional)</label>
+      <input id="complemento" placeholder="Apto, bloco, ponto de referência">
+    </div>
+
+    <label for="obs">Observações (tirar algo, ponto, etc.)</label>
+    <textarea id="obs" rows="2"></textarea>
+
+    <label for="pagamento">Forma de pagamento</label>
+    <select id="pagamento">
+      <option value="Pix">Pix</option>
+      <option value="Dinheiro">Dinheiro</option>
+      <option value="Cartão de débito">Cartão de débito</option>
+      <option value="Cartão de crédito">Cartão de crédito</option>
+    </select>
+
+    <div id="blocoTroco" hidden>
+      <label for="troco">Precisa de troco? Para quanto?</label>
+      <input id="troco" inputmode="decimal" placeholder="Ex.: 50 (deixe vazio se não precisa)">
+    </div>
+
+    <p class="aviso" id="avisoCartao" hidden>
+      O cartão é passado na maquininha, na entrega ou na retirada.
+    </p>
+
+    <div class="pix" id="blocoPix">
+      <strong>Pagamento por Pix</strong><br>
+      Pague pela chave abaixo e envie o comprovante no WhatsApp junto com o pedido.
+      <code id="chavePix"></code>
+      <button type="button" id="copiar">Copiar chave Pix</button>
+    </div>
+
+    <p class="erro" id="erro" role="alert"></p>
+    <button class="enviar" id="enviar" type="button">Enviar pedido no WhatsApp</button>
+  </div>
+</div>
+
+<script>
+/* ========== 1) CONFIGURAÇÕES (o que o dono pode querer mudar) ========== */
+const WHATSAPP = "5512996137400";          // 55 (Brasil) + DDD + número
+const CHAVE_PIX = "COLOQUE-AQUI-A-CHAVE-PIX"; // troque pela chave real da lanchonete
+
+/* ========== 2) CARDÁPIO (os dados) ==========
+   Cada item tem: nome, descrição e "opcoes" = lista de [tamanho, preço].
+   Item com um preço só usa tamanho vazio "". */
+const CARDAPIO = [
+  { id:"lanches", nome:"Lanches da chapa", fotos:true, icone:"🍔",
+    nota:"Todo lanche acompanha o nosso molho especial da casa!",
+    itens:[
+      ["Sr Bauru Chapadão","Pão tradicional, molho da casa, maionese, presunto, queijo, orégano e batata palha.",[["",15]]],
+      ["X-Sr Chapa","Pão tradicional, hambúrguer 140g, molho da casa, queijo mussarela, maionese, batata palha e ketchup.",[["",18]]],
+      ["X-Sr Salada Quente","Pão tradicional, hambúrguer 140g, molho da casa, maionese, queijo mussarela, alface, tomate, batata palha e ketchup.",[["",19]]],
+      ["X-Sr Egg da Chapa","Pão tradicional, hambúrguer 140g, molho da casa, maionese, ovo, queijo mussarela, presunto, batata palha e ketchup.",[["",21]]],
+      ["X-Sr Frango Quente","Pão tradicional, isca de frango, queijo, cheddar, molho da casa, maionese, milho, batata palha e ketchup.",[["",23]]],
+      ["X-Sr Pancão Quente","Pão tradicional, hambúrguer 140g, bacon, molho da casa, maionese, queijo mussarela, cheddar, batata palha e ketchup.",[["",24]]],
+      ["X-Calabresa na Chapa","Pão tradicional, hambúrguer 140g, calabresa, molho da casa, maionese, queijo, presunto, milho, batata palha e ketchup.",[["",23]]],
+      ["X-Sr Calabacão Quente","Pão tradicional, hambúrguer 140g, calabresa, bacon, molho da casa, maionese, milho, queijo, cheddar, batata palha e ketchup.",[["",25]]],
+      ["X-Sr Calabresa Egg Salada","Pão tradicional, hambúrguer 140g, molho da casa, maionese, calabresa, ovo, queijo, cheddar, alface, tomate, batata palha e ketchup.",[["",27]]],
+      ["X-Sr Frangacon Quente","Pão tradicional, hambúrguer 140g, isca de frango, bacon, queijo, cheddar, milho, molho da casa, maionese, batata palha e ketchup.",[["",29]]],
+      ["X-Chapa Quente","Pão tradicional, 2 hambúrgueres 140g, presunto, queijo, cheddar, muçarela, ovo, bacon, calabresa, frango, alface, tomate, milho, batata palha, maionese e ketchup.",[["",65]]]
+    ]},
+  { id:"dogs", nome:"Dogs na chapa quente", fotos:true, icone:"🌭", nota:"", itens:[
+      ["Sr Hot Quente Tradicional","Pão, salsicha, queijo, vinagrete, molho da casa, maionese, milho, batata palha e ketchup.",[["",15]]],
+      ["Sr Hot Frango Quente","Pão, salsicha, frango, vinagrete, queijo, cheddar, milho, molho da casa, maionese, batata palha e ketchup.",[["",22]]],
+      ["Sr Hot Bacon Quente","Pão, salsicha, bacon, vinagrete, queijo, cheddar, milho, molho da casa, maionese, batata palha e ketchup.",[["",23]]],
+      ["Chapa Dog Tropical","Pão tradicional, salsicha, purê de batata cremoso, milho, uva-passa, ovo de codorna, queijo ralado, molho da casa, batata palha, maionese, ketchup e mostarda.",[["",25]]]
+    ]},
+  { id:"adicionais", nome:"Adicionais para lanches e dogs", nota:"", itens:[
+      ["Cheddar","",[["",3]]], ["Catupiry","",[["",3]]], ["Bacon","",[["",2.5]]], ["Salada","",[["",2]]]
+    ]},
+  { id:"porcoes", nome:"Porções", fotos:true, icone:"🍟", nota:"Adicionais na porção: cheddar, catupiry ou bacon (R$ 3,00 cada).", itens:[
+      ["Batata frita","",[["200g",14.99],["400g",22.99],["500g",29.99]]],
+      ["Calabresa acebolada","",[["200g",24.9],["400g",34.9],["500g",44.9]]],
+      ["Mista (fritas + calabresa)","",[["200g",27.9],["400g",37.9],["500g",47.9]]],
+      ["Adicional na porção","Cheddar, catupiry ou bacon.",[["",3]]]
+    ]},
+  { id:"pasteis", nome:"Pastéis", nota:"", itens:[
+      ["Pastel tradicional","Carne, queijo, frango ou calabresa (diga o sabor nas observações).",[["",10.5]]],
+      ["Adicional no pastel","Queijo, cheddar, catupiry ou bacon.",[["",3]]]
+    ]},
+  { id:"acai", nome:"Açaí", nota:"", itens:[
+      ["Açaí","",[["300ml",10],["500ml",14]]],
+      ["Banana","Adicional tradicional.",[["",3]]],
+      ["Leite condensado","Adicional tradicional.",[["",3.5]]],
+      ["Leite em pó","Adicional tradicional.",[["",3.5]]],
+      ["Confete","Adicional tradicional.",[["",4]]],
+      ["Kitkat","Adicional gourmet.",[["",5]]],
+      ["Biz Branco","Adicional gourmet.",[["",5]]],
+      ["Sonho de Valsa","Adicional gourmet.",[["",5.5]]],
+      ["Beijinho","Adicional gourmet.",[["",6]]]
+    ]},
+  { id:"bebidas", nome:"Bebidas", nota:"", itens:[
+      ["Coca-Cola 1,5 litro","",[["",14.5]]],
+      ["Fanta Laranja","",[["",6.5]]],
+      ["Fanta Uva","",[["",6.5]]],
+      ["Coca-Cola lata","",[["",7.5]]],
+      ["Suco natural de laranja","300ml",[["",6]]],
+      ["Suco natural de uva","300ml",[["",6]]]
+    ]}
+];
+
+/* ========== 3) FUNÇÕES AJUDANTES ========== */
+const $ = id => document.getElementById(id);
+const real = n => n.toLocaleString("pt-BR", { style:"currency", currency:"BRL" });
+
+/* ========== 4) DESENHAR ABAS E CARDÁPIO NA TELA ==========
+   O JavaScript lê a lista CARDAPIO e monta o HTML com template strings. */
+const produtos = {};   // guarda cada botão: chave -> { nome, preco }
+
+$("abas").innerHTML = CARDAPIO.map(c => `<a href="#${c.id}">${c.nome.split(" ")[0] === "Adicionais" ? "Adicionais" : c.nome}</a>`).join("");
+
+$("cardapio").innerHTML = CARDAPIO.map((cat, ci) => `
+  <section class="secao" id="${cat.id}">
+    <h2>${cat.nome}</h2>
+    ${cat.nota ? `<p class="nota">${cat.nota}</p>` : ""}
+    <div class="${cat.fotos ? "grade" : ""}">
+    ${cat.itens.map(([nome, desc, opcoes, foto], ii) => `
+      <article class="item ${cat.fotos ? "cartao" : ""}">
+        ${cat.fotos ? `<div class="foto">${foto ? `<img src="img/${foto}" alt="${nome}" loading="lazy">` : `<span aria-hidden="true">${cat.icone}</span>`}</div>` : ""}
+        <h3>${nome}</h3>
+        ${desc ? `<p>${desc}</p>` : ""}
+        <div class="precos">
+          ${opcoes.map(([tam, preco], oi) => {
+            const chave = `${ci}-${ii}-${oi}`;
+            produtos[chave] = { nome: tam ? `${nome} (${tam})` : nome, preco };
+            return `<button class="add" type="button" data-k="${chave}" aria-label="Adicionar ${nome} ${tam}">${tam ? tam + " " : ""}<b>${real(preco)}</b></button>`;
+          }).join("")}
+        </div>
+      </article>`).join("")}
+    </div>
+  </section>`).join("");
+
+/* ========== 5) CARRINHO ========== */
+let carrinho = {};   // chave -> quantidade
+
+$("cardapio").addEventListener("click", e => {
+  const btn = e.target.closest(".add");       // clicou num botão de adicionar?
+  if (!btn) return;
+  const k = btn.dataset.k;
+  carrinho[k] = (carrinho[k] || 0) + 1;
+  atualizar();
+});
+
+function mudarQtd(k, delta){
+  carrinho[k] = (carrinho[k] || 0) + delta;
+  if (carrinho[k] <= 0) delete carrinho[k];   // zerou? tira do pedido
+  atualizar();
+}
+
+function totais(){
+  let qtd = 0, total = 0;
+  for (const k in carrinho){ qtd += carrinho[k]; total += carrinho[k] * produtos[k].preco; }
+  return { qtd, total };
+}
+
+function atualizar(){
+  const { qtd, total } = totais();
+  $("barraQtd").textContent = qtd ? `Ver pedido (${qtd} ${qtd === 1 ? "item" : "itens"})` : "Seu pedido está vazio";
+  $("barraTotal").textContent = qtd ? real(total) : "";
+  $("totalPedido").textContent = real(total);
+
+  const chaves = Object.keys(carrinho);
+  $("itensPedido").innerHTML = chaves.length ? chaves.map(k => `
+    <div class="linha">
+      <div>${produtos[k].nome}<small>${real(produtos[k].preco)} cada</small></div>
+      <div class="qtd">
+        <button type="button" data-k="${k}" data-d="-1" aria-label="Diminuir">−</button>
+        <span>${carrinho[k]}</span>
+        <button type="button" data-k="${k}" data-d="1" aria-label="Aumentar">+</button>
+      </div>
+    </div>`).join("") : `<p class="vazio">Escolha os itens no cardápio para montar seu pedido.</p>`;
+}
+
+$("itensPedido").addEventListener("click", e => {
+  const b = e.target.closest("button[data-k]");
+  if (b) mudarQtd(b.dataset.k, Number(b.dataset.d));
+});
+
+/* ========== 6) ABRIR / FECHAR A GAVETA ========== */
+$("abrir").onclick  = () => $("gaveta").classList.add("aberta");
+$("fechar").onclick = () => $("gaveta").classList.remove("aberta");
+$("gaveta").addEventListener("click", e => { if (e.target === $("gaveta")) $("fechar").click(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("fechar").click(); });
+
+$("tipo").onchange = () => {   // retirada não precisa de endereço
+  $("blocoEndereco").style.display = $("tipo").value === "Entrega" ? "block" : "none";
+};
+
+/* ========== 6.1) FORMA DE PAGAMENTO ==========
+   Cada forma mostra só o bloco que faz sentido para ela. */
+$("pagamento").onchange = () => {
+  const forma = $("pagamento").value;
+  $("blocoPix").hidden     = forma !== "Pix";
+  $("blocoTroco").hidden   = forma !== "Dinheiro";
+  $("avisoCartao").hidden  = !forma.startsWith("Cartão");
+};
+
+/* ========== 7) PIX ========== */
+$("chavePix").textContent = CHAVE_PIX;
+$("copiar").onclick = async () => {
+  try { await navigator.clipboard.writeText(CHAVE_PIX); $("copiar").textContent = "Chave copiada"; }
+  catch { $("copiar").textContent = "Copie manualmente acima"; }
+};
+
+/* ========== 8) ENVIAR PEDIDO PELO WHATSAPP ==========
+   O site não guarda nada: ele só monta um texto e abre o WhatsApp com ele pronto. */
+$("enviar").onclick = () => {
+  const { qtd, total } = totais();
+  const nome = $("nome").value.trim();
+  const entrega = $("tipo").value === "Entrega";
+  const rua = $("rua").value.trim();
+  const numero = $("numero").value.trim();
+  const bairro = $("bairro").value.trim();
+  const complemento = $("complemento").value.trim();
+  const pagamento = $("pagamento").value;
+  const troco = $("troco").value.trim();
+
+  if (!qtd)                  return $("erro").textContent = "Adicione pelo menos um item ao pedido.";
+  if (!nome)                 return $("erro").textContent = "Informe seu nome.";
+  if (entrega) {   // na entrega, rua, número e bairro são obrigatórios
+    const falta = [["rua","a rua"], ["numero","o número"], ["bairro","o bairro"]]
+      .find(([id]) => !$(id).value.trim());   // acha o primeiro campo vazio
+    if (falta) { $(falta[0]).focus(); return $("erro").textContent = `Informe ${falta[1]} da entrega.`; }
+  }
+  $("erro").textContent = "";
+
+  const linhas = Object.keys(carrinho).map(k => `• ${carrinho[k]}x ${produtos[k].nome} – ${real(carrinho[k] * produtos[k].preco)}`);
+  const msg = [
+    "Olá! Quero fazer um pedido na Chapa Quente:", "",
+    ...linhas, "",
+    `Total dos itens: ${real(total)}`,
+    `Nome: ${nome}`,
+    entrega ? `Entrega em: ${rua}, ${numero} – ${bairro}${complemento ? " (" + complemento + ")" : ""}` : "Retirada no local",
+    $("obs").value.trim() ? `Observações: ${$("obs").value.trim()}` : "",
+    `Pagamento: ${pagamento}${pagamento === "Dinheiro" && troco ? " (troco para R$ " + troco + ")" : ""}`,
+    pagamento === "Pix" ? "Vou pagar por Pix e envio o comprovante aqui."
+      : pagamento === "Dinheiro" ? "Pago em dinheiro na " + (entrega ? "entrega." : "retirada.")
+      : "Pago com cartão na maquininha, na " + (entrega ? "entrega." : "retirada.")
+  ].filter(l => l !== "" || true).join("\n");
+
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
+};
+
+atualizar();
+</script>
+</body>
+</html>
